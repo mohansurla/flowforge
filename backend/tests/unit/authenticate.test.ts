@@ -29,7 +29,14 @@ beforeEach(()=>{
 })
 
 describe("authenticate",()=>{
-    let req:Partial<Request>;
+    type AuthenticatedRequest = Request & {
+        auth?: {
+            userId: string;
+            sessionId: string;
+        };
+    };
+
+    let req:Partial<AuthenticatedRequest>;
     let res:Partial<Response>;
     let next:ReturnType<typeof vi.fn>;
 
