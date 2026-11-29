@@ -6,6 +6,12 @@ dotenv.config({
     override: true,
 });
 
+// Keep integration configuration self-contained when .env.test only defines
+// the database URL. These values are used only by the test process.
+process.env.JWT_ACCESS_SECRET ??= "integration-test-secret-that-is-at-least-32-characters";
+process.env.JWT_ISSUER ??= "flowforge-test";
+process.env.JWT_AUDIENCE ??= "flowforge-test-client";
+
 const databaseUrl = process.env.DATABASE_URL;
 
 if (!databaseUrl) {
@@ -13,9 +19,7 @@ if (!databaseUrl) {
 }
 
 
-const databaseName = new URL(
-    databaseUrl!
-  ).pathname.slice(1);
+const databaseName = new URL(databaseUrl).pathname.slice(1);
 
 if (databaseName !== "flowforge_test") {
     throw new Error("Integration tests must use flowforge_test");

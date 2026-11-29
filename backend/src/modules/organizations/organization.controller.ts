@@ -8,7 +8,7 @@ export const create:RequestHandler=async (req,res,next) => {
     try{
         const userId=process.env.DEV_USER_ID;
         if(!userId){
-            const error= new AppError("UserID not found",500);
+            const error= new AppError("UserID not found",500,"AUTHENTICATION_REQUIRED");
             next(error);
             return;
         }

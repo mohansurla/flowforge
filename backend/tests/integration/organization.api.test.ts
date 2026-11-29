@@ -54,7 +54,7 @@ describe("Organization API Integration Tests", () => {
         const response = await request(app).post("/api/v1/organizations").send(payload);
         expect(response.status).toBe(400);
         expect(response.body.success).toBe(false);
-        expect(response.body.message).toBe("Bad Request");
+        expect(response.body.message).toBe("Request validation failed");
         expect(Array.isArray(response.body.errors)).toBe(true);
         expect(response.body.errors.length).toBeGreaterThan(0);
         const organizationCountAfter = await prisma.organization.count({ where: { slug: payload.slug } });

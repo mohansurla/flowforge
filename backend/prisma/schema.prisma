@@ -35,6 +35,7 @@ model User {
   updatedAt    DateTime @updatedAt
 
   memberships Membership[]
+  sessions    Session[]
 }
 
 // Organization model
@@ -66,4 +67,44 @@ model Membership {
   @@unique([userId, organizationId])
   @@index([organizationId, role])
   @@index([organizationId, status])
+}
+
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  deviceName       String?
+  userAgent        String?
+  ipAddress        String?
+  createdAt        DateTime  @default(now())
+  lastActiveAt     DateTime  @default(now())
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  revocationReason String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  refreshTokens RefreshToken[]
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model RefreshToken {
+  id                 String    @id @default(uuid()) @db.Uuid
+  sessionId          String    @db.Uuid
+  tokenHash          String    @unique
+  createdAt          DateTime  @default(now())
+  expiresAt          DateTime
+  revokedAt          DateTime?
+  replacementTokenId String?   @unique @map("replacement_token_id") @db.Uuid
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  replacementToken RefreshToken? @relation("ReplacementToken", fields: [replacementTokenId], references: [id], onDelete: SetNull)
+
+  replacedBy RefreshToken? @relation("ReplacementToken")
+
+  @@index([sessionId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
 }

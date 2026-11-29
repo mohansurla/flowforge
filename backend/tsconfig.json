@@ -42,6 +42,14 @@
     "esModuleInterop":true,
     "forceConsistentCasingInFileNames": true,
   },
-  "include":["src/**/*.ts"],
-  "exclude":["node_modules", "tests"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "tests",
+    "generated",
+    "dist"
+  ]
 }
